@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Tech Cover</title>
+<link rel="stylesheet" href="_slide.css?v=3">
+<style>
+.tcover { background: var(--da-bg); color: var(--da-ink-1); position:relative; overflow:hidden; }
+.tcover::before { content:""; position:absolute; inset:0; background:
+  linear-gradient(to right,  rgba(28,28,28,0.045) 1px, transparent 1px) 0 0 / 56px 56px,
+  linear-gradient(to bottom, rgba(28,28,28,0.045) 1px, transparent 1px) 0 0 / 56px 56px,
+  radial-gradient(1400px 700px at 78% 0%, rgba(168,32,26,0.10), transparent 55%); }
+.tcover .stage { position:relative; z-index:2; padding: 88px 96px; height:100%; display:flex; flex-direction:column; justify-content:space-between; box-sizing:border-box; }
+.tcover .ov { font-family: var(--da-font-mono); font-size:13px; font-weight:500; letter-spacing:.32em; color:#A8201A; text-transform:uppercase; display:inline-flex; align-items:center; gap:10px; }
+.tcover .ov::before { content:""; width:8px; height:8px; background:#A8201A; transform:rotate(45deg); }
+.tcover h1 { font-family: var(--da-font-serif); font-weight:900; font-size: 124px; line-height:.96; letter-spacing:-0.03em; color:var(--da-ink-1); margin: 32px 0 22px; }
+.tcover .sub { font-family: var(--da-font-han); font-size: 22px; color:var(--da-ink-2); max-width: 32ch; line-height:1.45; }
+.tcover .dragon { position:absolute; right:-80px; top:60px; width:560px; opacity:.92; transform: rotate(-2deg); z-index:1; }
+.tcover .meta { display:flex; gap: 56px; align-items:flex-end; }
+.tcover .meta .k { font-family: var(--da-font-mono); font-size:10px; letter-spacing:.22em; text-transform:uppercase; color:var(--da-ink-3); }
+.tcover .meta .v { font-family: var(--da-font-han); font-weight:500; font-size:15px; color:var(--da-ink-1); margin-top:6px; }
+.tcover .telem { display:flex; gap: 48px; padding: 18px 0; border-top: 1px solid var(--da-line); border-bottom: 1px solid var(--da-line); margin-top: 28px; position:relative; }
+.tcover .telem::before, .tcover .telem::after { content:""; position:absolute; left:0; width:1px; height:7px; background:#A8201A; }
+.tcover .telem::before { top:-3px; }
+.tcover .telem::after { bottom:-3px; }
+.tcover .telem .t .k { font-family: var(--da-font-mono); font-size: 9px; letter-spacing:.22em; color:var(--da-ink-3); text-transform:uppercase; }
+.tcover .telem .t .v { font-family: var(--da-font-mono); font-weight:500; font-size:24px; color:#A8201A; margin-top:4px; line-height:1; }
+.tcover .telem .t .v .u { color:var(--da-ink-3); font-size: 14px; margin-left:4px; }
+.tcover .br { position:absolute; pointer-events:none; }
+.tcover .br i { position:absolute; width:22px; height:22px; border:1.5px solid #A8201A; }
+.tcover .br i.tl { top:32px; left:32px; border-right:0; border-bottom:0; }
+.tcover .br i.tr { top:32px; right:32px; border-left:0; border-bottom:0; }
+.tcover .br i.bl { bottom:32px; left:32px; border-right:0; border-top:0; }
+.tcover .br i.br { bottom:32px; right:32px; border-left:0; border-top:0; }
+.tcover .coord { position:absolute; top:48px; right:64px; font-family: var(--da-font-mono); font-size:10px; letter-spacing:.18em; color:var(--da-ink-3); z-index:3; }
+</style></head>
+<body><section class="slide tcover">
+  <img class="dragon" src="../assets/logo-dragonai-full-cutout.png" alt=""/>
+  <div class="br"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i></div>
+  <div class="coord">SYS·02 / 1280×0720 / Q2.2026</div>
+  <div class="stage">
+    <div>
+      <span class="ov">Vertical AI · Runtime</span>
+      <h1>东方力量,<br/>现代智能。</h1>
+      <div class="sub">Six agents online across manufacturing, energy & finance.</div>
+      <div class="telem">
+        <div class="t"><div class="k">CALLS / 24H</div><div class="v">92.4<span class="u">K</span></div></div>
+        <div class="t"><div class="k">P95</div><div class="v">412<span class="u">ms</span></div></div>
+        <div class="t"><div class="k">UPTIME</div><div class="v">99.6<span class="u">%</span></div></div>
+        <div class="t"><div class="k">DEPLOYMENT</div><div class="v" style="font-size:18px; color:var(--da-ink-1)">PRIVATE</div></div>
+      </div>
+    </div>
+    <div class="meta">
+      <div><div class="k">Document</div><div class="v">Pitch / Tech Brief</div></div>
+      <div><div class="k">Version</div><div class="v">2026 · Q2</div></div>
+      <div><div class="k">Confidential</div><div class="v">仅限受邀方阅览</div></div>
+    </div>
+  </div>
+</section></body></html>

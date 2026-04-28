@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Color Ratio</title><link rel="stylesheet" href="_base.css"><style>
+.bar { display: flex; height: 56px; border-radius: 2px; overflow: hidden; margin-top: 16px; border: 1px solid var(--da-line); }
+.seg { display: flex; align-items: center; justify-content: center; color: white; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; }
+.seg.white { color: #2B2B2B; }
+.legend { display: flex; gap: 20px; margin-top: 14px; flex-wrap: wrap; }
+.lg { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--da-ink-2); }
+.dot { width: 10px; height: 10px; border-radius: 1px; border: 1px solid rgba(0,0,0,0.08); }
+.heading h3 { margin: 0; font-family: var(--da-font-serif); font-size: 24px; font-weight: 700; }
+</style></head><body><div class="card">
+<div class="heading"><h3>70 / 20 / 5 / 5</h3></div>
+<p class="da-small" style="margin: 6px 0 0; max-width: 60ch;">The ratio is the brand. White gives the breath; red is the anchor; orange the spark; ink the substance. Red + orange combined never exceed ~25%.</p>
+<div class="bar">
+  <div class="seg white" style="background:#FAF7F2; flex: 70 1 0">70% PAPER</div>
+  <div class="seg" style="background:#A8201A; flex: 20 1 0">20% RED</div>
+  <div class="seg" style="background:#E94E1B; flex: 5 1 0">5%</div>
+  <div class="seg" style="background:#2B2B2B; flex: 5 1 0">5%</div>
+</div>
+<div class="legend">
+  <div class="lg"><span class="dot" style="background:#FAF7F2"></span>Warm white · surface</div>
+  <div class="lg"><span class="dot" style="background:#A8201A"></span>Dragon red · titles & anchor</div>
+  <div class="lg"><span class="dot" style="background:#E94E1B"></span>Flame orange · motion</div>
+  <div class="lg"><span class="dot" style="background:#2B2B2B"></span>Ink · body text</div>
+</div>
+</div></body></html>

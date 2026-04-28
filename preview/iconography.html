@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Iconography</title><link rel="stylesheet" href="_base.css"><script src="https://unpkg.com/lucide@latest"></script><style>
+.row-i { display:grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-top:10px; }
+.bx { aspect-ratio:1/1; background:white; border:1px solid #E4DED3; display:flex; align-items:center; justify-content:center; color: var(--da-ink-1); }
+.bx i, .bx svg { width: 22px; height: 22px; stroke-width: 1.75; }
+.cap { display:flex; gap: 14px; margin-top: 14px; font-size:11px; color: var(--da-ink-2); }
+.cap b { color: #A8201A; }
+.tag { font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:#A8201A; font-weight:600; display:block; margin-bottom:6px; }
+.note { font-family: var(--da-font-han); font-size:12px; color: var(--da-ink-3); margin-top: 4px; }
+</style></head><body><div class="card">
+<span class="tag">Iconography · Lucide · 1.75px stroke</span>
+<div class="note">Linear, sharp corners, no fills. Echoes the dragon's facet geometry.</div>
+<div class="row-i">
+  <div class="bx"><i data-lucide="zap"></i></div>
+  <div class="bx"><i data-lucide="bot"></i></div>
+  <div class="bx"><i data-lucide="cpu"></i></div>
+  <div class="bx"><i data-lucide="brain-circuit"></i></div>
+  <div class="bx"><i data-lucide="factory"></i></div>
+  <div class="bx"><i data-lucide="flame" style="color:#E94E1B"></i></div>
+  <div class="bx"><i data-lucide="landmark"></i></div>
+  <div class="bx"><i data-lucide="shield-check"></i></div>
+  <div class="bx"><i data-lucide="workflow"></i></div>
+  <div class="bx"><i data-lucide="git-branch"></i></div>
+  <div class="bx"><i data-lucide="database"></i></div>
+  <div class="bx"><i data-lucide="terminal"></i></div>
+  <div class="bx"><i data-lucide="line-chart"></i></div>
+  <div class="bx"><i data-lucide="search"></i></div>
+  <div class="bx"><i data-lucide="settings-2"></i></div>
+  <div class="bx"><i data-lucide="arrow-right" style="color:#A8201A"></i></div>
+</div>
+<div class="cap">
+  <span><b>Default</b> currentColor</span>
+  <span><b>Active</b> orange/600</span>
+  <span><b>Sizes</b> 16 inline · 20 UI · 24 marketing</span>
+</div>
+<script>lucide.createIcons();</script>
+</div></body></html>

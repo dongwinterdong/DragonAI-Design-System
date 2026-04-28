@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Tech · Type & Marks</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+.tag { font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:#A8201A; font-weight:600; font-family: var(--da-font-mono); display:inline-flex; align-items:center; gap:8px; }
+.tag::before { content:""; width:6px; height:6px; background:#A8201A; transform:rotate(45deg); }
+.row { margin-top: 16px; }
+.spec { display:grid; grid-template-columns: 130px 1fr; gap: 10px 18px; align-items:center; padding: 10px 0; border-bottom: 1px solid var(--da-line); }
+.spec:last-child { border:0; }
+.meta { font-family: var(--da-font-mono); font-size: 10px; color: var(--da-ink-3); }
+.eyebrow { font-family: var(--da-font-mono); font-size: 12px; font-weight:500; letter-spacing:.18em; color:#A8201A; text-transform: uppercase; display:inline-flex; align-items:center; gap:8px; }
+.eyebrow::before { content:""; width:7px; height:7px; background:#A8201A; transform:rotate(45deg); }
+.eyebrow .sep { color: var(--da-ink-4); margin: 0 6px; }
+.code { font-family: var(--da-font-mono); font-size: 14px; color: var(--da-ink-1); }
+.code .red { color: #A8201A; }
+.code .gray { color: var(--da-ink-3); }
+.coord { font-family: var(--da-font-mono); font-size: 10px; letter-spacing:.08em; color: var(--da-ink-3); }
+.lbl-tech { font-family: var(--da-font-mono); font-size: 11px; font-weight:500; padding: 3px 9px; background: var(--da-ink-1); color: var(--da-bg); display:inline-block; letter-spacing:.06em; }
+.lbl-out { font-family: var(--da-font-mono); font-size: 11px; font-weight:500; padding: 3px 9px; border:1px solid var(--da-ink-1); color: var(--da-ink-1); display:inline-block; letter-spacing:.06em; }
+</style></head><body><div class="card">
+<span class="tag">Tech type & marks · 单字距 / 锐角标签</span>
+<div class="row">
+  <div class="spec"><span class="meta">eyebrow.tech</span><span class="eyebrow">SYS / 02 <span class="sep">·</span> RUNTIME</span></div>
+  <div class="spec"><span class="meta">code.inline</span><span class="code"><span class="gray">function </span><span class="red">deploy</span>(agent, env)</span></div>
+  <div class="spec"><span class="meta">coord.tag</span><span class="coord">1280×0720 · Q2.2026 · CN</span></div>
+  <div class="spec"><span class="meta">label.solid</span><span class="lbl-tech">VERIFIED</span></div>
+  <div class="spec"><span class="meta">label.outline</span><span class="lbl-out">PRIVATE BETA</span></div>
+  <div class="spec"><span class="meta">divider.tick</span>
+    <div style="position:relative; height:14px; flex:1">
+      <div style="position:absolute; top:7px; left:0; right:0; height:1px; background:var(--da-line)"></div>
+      <div style="position:absolute; top:4px; left:0; width:1px; height:7px; background:#A8201A"></div>
+      <div style="position:absolute; top:4px; left:64px; width:1px; height:7px; background:#A8201A"></div>
+      <div style="position:absolute; top:5px; left:128px; width:1px; height:5px; background:#8A8580"></div>
+      <div style="position:absolute; top:5px; left:192px; width:1px; height:5px; background:#8A8580"></div>
+    </div>
+  </div>
+</div>
+</div></body></html>

@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Data Table</title><link rel="stylesheet" href="_base.css"><style>
+table { width:100%; border-collapse:collapse; background:white; font-family: var(--da-font-sans); font-size:13px; }
+th { text-align:left; font-family: var(--da-font-han); font-weight:600; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color: var(--da-ink-3); padding: 10px 12px; border-bottom:2px solid #2B2B2B; }
+td { padding: 12px; border-bottom:1px solid #E4DED3; color: var(--da-ink-1); vertical-align: middle; }
+td.num { font-family: var(--da-font-mono); text-align:right; }
+.bd { font-size:10px; padding:2px 8px; border-radius:999px; }
+.bd.run { background: var(--da-bg-3); color: var(--da-ink-1); }
+.bd.hot { background: var(--da-red-600); color: var(--da-bg); }
+.tag { font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:#A8201A; font-weight:600; display:block; margin-bottom: 10px; }
+</style></head><body><div class="card">
+<span class="tag">Table</span>
+<table>
+  <thead><tr><th>Agent</th><th>行业</th><th>状态</th><th class="num">调用 / 24h</th><th class="num">P95</th></tr></thead>
+  <tbody>
+    <tr><td>智能排程</td><td>制造</td><td><span class="bd run">运行中</span></td><td class="num">12,481</td><td class="num">340 ms</td></tr>
+    <tr><td>电网巡检</td><td>能源</td><td><span class="bd run">运行中</span></td><td class="num">8,902</td><td class="num">512 ms</td></tr>
+    <tr><td>风控核查</td><td>金融</td><td><span class="bd hot">高峰期</span></td><td class="num">42,103</td><td class="num">820 ms</td></tr>
+    <tr><td>客服分流</td><td>金融</td><td><span class="bd run">运行中</span></td><td class="num">28,440</td><td class="num">210 ms</td></tr>
+  </tbody>
+</table>
+</div></body></html>

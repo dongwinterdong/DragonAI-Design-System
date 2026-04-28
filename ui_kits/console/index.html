@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>DragonAI · Agent Console</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="components.jsx"></script>
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+const AGENTS = [
+  { id:"a1", name:"智能排程 · 三车间", desc:"对接 L3 车间 MES,自动生成最优排程,以最小化切换损耗为优化目标。", industry:"制造", statusKind:"run", statusLabel:"运行中", calls:"12,481", p95:"340 ms", connectors:"4" },
+  { id:"a2", name:"电网巡检", desc:"多模态视觉分析变电站监控,识别异常并触发工单,7×24 持续监测。", industry:"能源", statusKind:"run", statusLabel:"运行中", calls:"8,902", p95:"512 ms", connectors:"6" },
+  { id:"a3", name:"风控核查", desc:"接入核心系统,毫秒级识别欺诈与异常交易,可私有化部署。", industry:"金融", statusKind:"warn", statusLabel:"高峰期", calls:"42,103", p95:"820 ms", connectors:"3" },
+  { id:"a4", name:"客服分流", desc:"理解客户意图,跨系统检索,转交合适的人工坐席或自助流程。", industry:"金融", statusKind:"run", statusLabel:"运行中", calls:"28,440", p95:"210 ms", connectors:"5" },
+  { id:"a5", name:"维保派工", desc:"基于设备状态与工程师位置,自动生成最短路径的派工任务。", industry:"能源", statusKind:"run", statusLabel:"运行中", calls:"3,102", p95:"180 ms", connectors:"3" },
+  { id:"a6", name:"质检视觉", desc:"产线视觉质检 Agent,识别表面缺陷,异常自动通知班组长。", industry:"制造", statusKind:"err", statusLabel:"待修复", calls:"902", p95:"—", connectors:"2" },
+];
+
+const RUNS = [
+  { id:"run_2026-04-26_8a3f", trigger:"MES webhook · L3", statusKind:"run", statusLabel:"成功", dur:"3.07 s", steps:"4", when:"2 分钟前" },
+  { id:"run_2026-04-26_2c01", trigger:"MES webhook · L3", statusKind:"run", statusLabel:"成功", dur:"2.84 s", steps:"4", when:"6 分钟前" },
+  { id:"run_2026-04-26_91bd", trigger:"手动触发 · 陈宇", statusKind:"warn", statusLabel:"重试 1 次", dur:"5.21 s", steps:"6", when:"14 分钟前" },
+  { id:"run_2026-04-26_0a7e", trigger:"MES webhook · L3", statusKind:"run", statusLabel:"成功", dur:"3.12 s", steps:"4", when:"22 分钟前" },
+  { id:"run_2026-04-26_44d2", trigger:"定时任务 · 整点", statusKind:"err", statusLabel:"连接器超时", dur:"30.0 s", steps:"2", when:"1 小时前" },
+  { id:"run_2026-04-26_18fa", trigger:"MES webhook · L3", statusKind:"run", statusLabel:"成功", dur:"2.91 s", steps:"4", when:"1 小时前" },
+];
+
+function App() {
+  const [view, setView] = useState("dashboard");      // dashboard | agent | new
+  const [activeAgent, setActiveAgent] = useState(null);
+  const [drawerRun, setDrawerRun] = useState(null);
+
+  useEffect(() => { lucide.createIcons(); });
+
+  const crumbs = view === "dashboard" ? ["概览"]
+    : view === "agent" ? ["Agents", activeAgent?.name || ""]
+    : ["Agents", "新建"];
+
+  return (
+    <div className="app">
+      <Sidebar active={view === "new" ? "agents" : view === "agent" ? "agents" : "dashboard"}
+               onNav={(id) => { if (id === "dashboard") setView("dashboard"); if (id === "agents") setView("dashboard"); }} />
+      <div>
+        <TopBar crumbs={crumbs} onLaunch={() => setView("new")} />
+        <main className="main">
+          {view === "dashboard" && (
+            <>
+              <div className="page-head">
+                <div className="page-bar"></div>
+                <div className="page-eyebrow">2026 · Q2 运行视图</div>
+                <h1 className="page-title">您的 Agent 舰队</h1>
+                <p className="page-lede">六支 Agent 在制造、能源、金融三个垂直场景中运行。所有数据均在贵司私有环境内处理。</p>
+              </div>
+              <div className="metrics">
+                <MetricTile label="今日总调用" value="92.4K" delta="+8.4%" deltaDir="up" note="vs 昨日" />
+                <MetricTile label="平均 P95" value="412" unit="ms" delta="-2.1%" deltaDir="down" note="近 7 日" />
+                <MetricTile label="成功率" value="99.6" unit="%" delta="+0.2%" deltaDir="up" note="近 24 小时" />
+                <MetricTile label="活跃 Agents" value="5" unit="/ 6" note="质检视觉待修复" />
+              </div>
+              <div className="section-head">
+                <h2 className="section-h2">Agents</h2>
+                <button className="da-btn ghost sm"><i data-lucide="filter"></i> 筛选</button>
+              </div>
+              <div className="agent-grid">
+                {AGENTS.map(a => <AgentCard key={a.id} agent={a} onOpen={() => { setActiveAgent(a); setView("agent"); }} />)}
+              </div>
+            </>
+          )}
+
+          {view === "agent" && activeAgent && (
+            <>
+              <div className="page-head">
+                <div className="page-bar"></div>
+                <div className="page-eyebrow">{activeAgent.industry} · Agent</div>
+                <h1 className="page-title">{activeAgent.name}</h1>
+                <p className="page-lede">{activeAgent.desc}</p>
+              </div>
+              <div className="metrics">
+                <MetricTile label="24h 调用" value={activeAgent.calls} delta="+4.1%" deltaDir="up" />
+                <MetricTile label="P95 延迟" value={activeAgent.p95} delta="-12 ms" deltaDir="down" note="vs 昨日" />
+                <MetricTile label="成功率" value="99.8" unit="%" delta="+0.1%" deltaDir="up" />
+                <MetricTile label="工具调用" value="38.2K" note="近 24 小时" />
+              </div>
+              <div className="panel">
+                <div className="panel-head">
+                  <h3 className="panel-title">最近运行</h3>
+                  <button className="da-btn ghost sm"><i data-lucide="download"></i> 导出</button>
+                </div>
+                <RunsTable rows={RUNS} onOpenRun={setDrawerRun} />
+              </div>
+            </>
+          )}
+
+          {view === "new" && (
+            <NewAgentStep onCancel={() => setView("dashboard")} onCreate={() => setView("dashboard")} />
+          )}
+        </main>
+      </div>
+      <Drawer open={!!drawerRun} run={drawerRun} onClose={() => setDrawerRun(null)} />
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

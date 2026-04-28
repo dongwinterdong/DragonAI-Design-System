@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Form Inputs</title><link rel="stylesheet" href="_base.css"><style>
+.field { display:flex; flex-direction:column; gap:6px; margin-bottom: 14px; }
+.field label { font-family: var(--da-font-han); font-size:12px; font-weight:500; color: var(--da-ink-2); }
+.field input, .field select, .field textarea { font-family: var(--da-font-sans); font-size:14px; padding: 10px 12px; border:1px solid #E4DED3; background:white; border-radius:2px; color:#2B2B2B; outline:none; transition: border-color 120ms cubic-bezier(0.2,0,0,1), box-shadow 120ms; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color:#A8201A; box-shadow: 0 0 0 2px rgba(233,78,27,0.25); }
+.field .help { font-size:11px; color: var(--da-ink-3); }
+.field.err input { border-color:#A8201A; }
+.field.err .help { color:#A8201A; }
+.row-2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.tag { font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:#A8201A; font-weight:600; display:block; margin-bottom:10px; }
+</style></head><body><div class="card">
+<span class="tag">Form inputs</span>
+<div class="row-2">
+  <div class="field"><label>公司名称 / Company</label><input value="烛龙智元" /></div>
+  <div class="field"><label>行业 / Industry</label><select><option>制造业</option><option>能源</option><option>金融</option></select></div>
+</div>
+<div class="field err"><label>邮箱 / Email</label><input value="hello@" /><span class="help">请输入完整邮箱地址</span></div>
+<div class="field"><label>需求描述 / Use case</label><textarea rows="2">希望部署在私有环境内……</textarea><span class="help">最多 500 字</span></div>
+</div></body></html>

@@ -1,0 +1,232 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>DragonAI · Slides</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../colors_and_type.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  body { margin:0; background: var(--da-bg-2); }
+  .deck { display:flex; flex-direction:column; gap:24px; padding:24px; }
+  .slide-wrap { display:flex; align-items:center; justify-content:center; }
+  .slide { width: 1280px; height: 720px; background: var(--da-bg); position:relative; overflow:hidden; box-shadow: 0 20px 60px -20px rgba(0,0,0,0.5); }
+  .slide-num { position:absolute; bottom:24px; right:32px; font-family: var(--da-font-mono); font-size:11px; color: var(--da-ink-3); letter-spacing:.1em; }
+  .slide-mark { position:absolute; bottom:24px; left:32px; display:flex; align-items:center; gap:10px; }
+  .slide-mark img { width: 22px; height:22px; }
+  .slide-mark .nm { font-family: var(--da-font-han); font-size: 12px; font-weight:600; color: var(--da-ink-2); letter-spacing:.04em; }
+
+  /* COVER */
+  .cover .stage { padding: 96px; height:100%; box-sizing:border-box; display:flex; flex-direction:column; justify-content:space-between; position:relative; }
+  .cover .corner { position:absolute; top:0; right:0; width:0; height:0; border-style:solid; border-width:0 280px 280px 0; border-color: transparent #A8201A transparent transparent; opacity:0.92; }
+  .cover .corner-tip { position:absolute; top:24px; right:24px; }
+  .cover .corner-tip svg { width:64px; height:64px; }
+  .cover .ov { font-family:Inter; font-size:13px; font-weight:600; letter-spacing:.32em; color:#A8201A; text-transform:uppercase; }
+  .cover h1 { font-family: var(--da-font-serif); font-weight: 900; font-size: 116px; line-height:1.0; letter-spacing:-0.03em; color: var(--da-ink); margin: 36px 0 20px; }
+  .cover .sub { font-family: var(--da-font-han); font-size: 24px; color: var(--da-ink-2); max-width: 30ch; line-height:1.4; }
+  .cover .meta { display:flex; gap:48px; align-items:flex-end; }
+  .cover .meta-item .k { font-family: Inter; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color: var(--da-ink-3); }
+  .cover .meta-item .v { font-family: var(--da-font-han); font-weight:500; font-size: 16px; color: var(--da-ink-1); margin-top:4px; }
+  .cover .logo { width:96px; height:96px; }
+
+  /* SECTION HEADER — light, paper-2 + giant red number */
+  .section { background: var(--da-bg-2); }
+  .section .stage { padding: 96px; height:100%; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; position:relative; }
+  .section .ov { font-family: var(--da-font-mono); font-size:12px; font-weight:500; letter-spacing:.32em; color: var(--da-red-600); text-transform:uppercase; display:inline-flex; align-items:center; gap:10px; }
+  .section .ov::before { content:""; width:7px; height:7px; background: var(--da-red-600); transform:rotate(45deg); }
+  .section .num { font-family: var(--da-font-serif); font-weight: 900; font-size: 200px; line-height:1; color: var(--da-red-600); margin-top: 24px; letter-spacing: -0.04em; }
+  .section h1 { font-family: var(--da-font-serif); font-weight: 900; font-size: 96px; line-height:1.0; letter-spacing:-0.02em; color: var(--da-ink); margin: 12px 0 0; }
+  .section .en { font-family: Inter; font-size: 20px; color: var(--da-ink-2); margin-top: 18px; max-width: 36ch; line-height:1.4; }
+  .section .slash { display: none; }
+
+  /* CONTENT — TITLE + 3 BULLETS */
+  .three .stage { padding: 96px; height:100%; box-sizing:border-box; display:flex; flex-direction:column; }
+  .three .head { margin-bottom: 64px; }
+  .three .bar { width: 36px; height: 3px; background:#A8201A; margin-bottom: 20px; }
+  .three .ov { font-family:Inter; font-size:13px; font-weight:600; letter-spacing:.18em; color:#A8201A; text-transform:uppercase; }
+  .three h1 { font-family: var(--da-font-serif); font-weight: 700; font-size: 60px; line-height:1.08; letter-spacing:-0.02em; color: var(--da-ink); margin: 14px 0 0; max-width: 22ch; }
+  .three .grid { display:grid; grid-template-columns: repeat(3,1fr); gap: 32px; }
+  .three .col { padding-top: 24px; border-top: 1px solid var(--da-line-strong); position:relative; }
+  .three .col .n { font-family: var(--da-font-mono); font-size:14px; color:#A8201A; font-weight:600; letter-spacing:.12em; }
+  .three .col h3 { font-family: var(--da-font-serif); font-weight:700; font-size: 30px; line-height:1.15; color: var(--da-ink); margin: 14px 0 12px; }
+  .three .col p { font-family: var(--da-font-han); font-size: 16px; line-height:1.6; color: var(--da-ink-2); margin: 0; }
+
+  /* BIG QUOTE */
+  .quote .stage { padding: 120px; height:100%; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; position:relative; }
+  .quote .mark { font-family: var(--da-font-serif); font-weight: 900; font-size: 220px; line-height: 0.7; color:#A8201A; height: 80px; }
+  .quote h1 { font-family: var(--da-font-serif); font-weight: 700; font-size: 72px; line-height:1.18; letter-spacing:-0.02em; color: var(--da-ink); margin: 0 0 48px; max-width: 24ch; }
+  .quote .attr { display:flex; align-items:center; gap:16px; }
+  .quote .attr .line { width: 36px; height: 2px; background:#A8201A; }
+  .quote .attr .name { font-family: var(--da-font-han); font-weight: 600; font-size: 18px; color: var(--da-ink-1); }
+  .quote .attr .role { font-family: Inter; font-size: 14px; color: var(--da-ink-3); margin-left: 8px; }
+
+  /* COMPARISON */
+  .comp .stage { padding: 80px 96px; height:100%; box-sizing:border-box; display:flex; flex-direction:column; }
+  .comp .head { margin-bottom: 40px; }
+  .comp .bar { width: 36px; height: 3px; background:#A8201A; margin-bottom: 16px; }
+  .comp h1 { font-family: var(--da-font-serif); font-weight: 700; font-size: 48px; line-height:1.1; color: var(--da-ink); margin: 0; max-width: 24ch; }
+  .comp .pair { display:grid; grid-template-columns: 1fr 1fr; gap: 32px; flex: 1; }
+  .comp .col { padding: 36px; background: white; border:1px solid var(--da-line); position:relative; }
+  /* COMPARISON HI — light grid + red bracket frame */
+  .comp .col.hi { background: var(--da-grid-warm); border-color: var(--da-red-600); }
+  .comp .col.hi .ov { color: var(--da-red-600); }
+  .comp .col.hi h2 { color: var(--da-ink); }
+  .comp .col.hi .li { color: var(--da-ink-1); }
+  .comp .col.hi .li i { color: var(--da-red-600); }
+  .comp .col.hi .facet { position:absolute; top:0; right:0; border-style:solid; border-width:0 32px 32px 0; border-color: transparent var(--da-red-600) transparent transparent; }
+  .comp .ov { font-family: Inter; font-size: 12px; font-weight:600; letter-spacing:.18em; color: var(--da-ink-3); text-transform:uppercase; }
+  .comp h2 { font-family: var(--da-font-serif); font-weight: 700; font-size: 36px; line-height:1.1; color: var(--da-ink); margin: 12px 0 24px; }
+  .comp .li { display:flex; align-items:flex-start; gap:12px; padding: 12px 0; font-family: var(--da-font-han); font-size: 15px; line-height:1.55; color: var(--da-ink-2); border-bottom: 1px solid var(--da-line); }
+  .comp .col.hi .li { border-bottom-color: var(--da-line); }
+  .comp .li:last-child { border-bottom: 0; }
+  .comp .li i { width: 18px; height:18px; margin-top:2px; flex-shrink:0; }
+
+  /* DATA STAT */
+  .stat .stage { padding: 96px; height:100%; box-sizing:border-box; display:flex; flex-direction:column; justify-content:space-between; }
+  .stat .head { display:flex; flex-direction:column; gap:12px; }
+  .stat .bar { width: 36px; height: 3px; background:#A8201A; }
+  .stat h1 { font-family: var(--da-font-serif); font-weight: 700; font-size: 44px; line-height:1.1; color: var(--da-ink); margin: 0; max-width: 22ch; }
+  .stat .nums { display:grid; grid-template-columns: repeat(3, 1fr); gap: 48px; align-items:flex-end; }
+  .stat .num .v { font-family: var(--da-font-serif); font-weight: 900; font-size: 144px; line-height:0.95; letter-spacing:-0.04em; color: var(--da-ink); }
+  .stat .num .v .accent { color: #A8201A; }
+  .stat .num .v .unit { font-size: 56px; font-weight:700; }
+  .stat .num .lbl { font-family: var(--da-font-han); font-size: 16px; color: var(--da-ink-2); margin-top: 12px; padding-top: 16px; border-top: 1px solid var(--da-line); line-height:1.4; max-width: 22ch; }
+
+  /* CLOSING */
+  .close { background: var(--da-bg); }
+  .close .stage { padding: 120px; height:100%; box-sizing:border-box; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; position:relative; }
+  .close h1 { font-family: var(--da-font-serif); font-weight: 900; font-size: 96px; line-height:1.0; letter-spacing:-0.03em; color: var(--da-ink); margin: 0 0 32px; }
+  .close .sub { font-family: var(--da-font-han); font-size: 22px; color: var(--da-ink-2); margin-bottom: 56px; max-width: 36ch; line-height:1.4; }
+  .close .cta { font-family: var(--da-font-han); font-weight:500; font-size: 18px; padding: 18px 36px; background:#A8201A; color:#FAF7F2; border:0; border-radius:2px; display:inline-flex; align-items:center; gap:14px; }
+  .close .footline { display:flex; gap:48px; margin-top: 80px; padding-top: 24px; border-top: 1px solid var(--da-line); width: 100%; }
+  .close .ft { font-family: var(--da-font-han); font-size: 14px; color: var(--da-ink-2); }
+  .close .ft b { color: var(--da-ink-1); font-weight: 600; }
+  .close .corner { position:absolute; bottom:0; left:0; width:0; height:0; border-style:solid; border-width: 200px 0 0 200px; border-color: transparent transparent transparent #A8201A; opacity:.06; }
+</style></head>
+<body><div class="deck">
+
+<!-- 01 COVER -->
+<div class="slide-wrap"><section class="slide cover" data-screen-label="01 Cover">
+  <div class="corner"></div>
+  <div class="corner-tip"><img src="../assets/logo-dragonai-full.png" style="width:96px;height:96px" alt=""/></div>
+  <div class="stage">
+    <div>
+      <span class="ov">Vertical AI · 烛龙智元</span>
+      <h1>东方力量,<br/>现代智能。</h1>
+      <div class="sub">为制造、能源、金融场景打造的企业级 Agent 平台。</div>
+    </div>
+    <div class="meta">
+      <div class="meta-item"><div class="k">Document</div><div class="v">商业计划摘要 / Pitch Deck</div></div>
+      <div class="meta-item"><div class="k">Version</div><div class="v">2026 · Q2</div></div>
+      <div class="meta-item"><div class="k">Confidential</div><div class="v">仅限受邀方阅览</div></div>
+    </div>
+  </div>
+  <div class="slide-num">01 / 06</div>
+</section></div>
+
+<!-- 02 SECTION HEADER -->
+<div class="slide-wrap"><section class="slide section" data-screen-label="02 Section">
+  <div class="stage">
+    <span class="ov">Chapter 01</span>
+    <div class="num">01</div>
+    <h1>问题在哪里</h1>
+    <div class="en">Vertical industries don't need bigger models — they need agents that work inside the systems already running their business.</div>
+  </div>
+  <div class="slash"></div>
+  <div class="slide-mark"><img src="../assets/logo-dragonai-full.png"/><span class="nm">烛龙智元 · DragonAI</span></div>
+  <div class="slide-num">02 / 06</div>
+</section></div>
+
+<!-- 03 THREE BULLETS -->
+<div class="slide-wrap"><section class="slide three" data-screen-label="03 Three pillars">
+  <div class="stage">
+    <div class="head">
+      <div class="bar"></div>
+      <span class="ov">Three pillars · 三个支柱</span>
+      <h1>我们做什么</h1>
+    </div>
+    <div class="grid">
+      <div class="col">
+        <span class="n">01 / 制造</span>
+        <h3>智能排程<br/>Agent</h3>
+        <p>对接 MES、SCADA,根据订单与设备状态,自动生成最优生产排程,减少切换损耗。</p>
+      </div>
+      <div class="col">
+        <span class="n">02 / 能源</span>
+        <h3>电网巡检<br/>Agent</h3>
+        <p>多模态视觉与日志分析,识别变电站异常,7×24 持续监测,降低人工成本。</p>
+      </div>
+      <div class="col">
+        <span class="n">03 / 金融</span>
+        <h3>智能风控<br/>Agent</h3>
+        <p>结合行内核心系统,毫秒级识别欺诈与异常交易,可私有化部署。</p>
+      </div>
+    </div>
+  </div>
+  <div class="slide-mark"><img src="../assets/logo-dragonai-full.png"/><span class="nm">烛龙智元 · DragonAI</span></div>
+  <div class="slide-num">03 / 06</div>
+</section></div>
+
+<!-- 04 BIG QUOTE -->
+<div class="slide-wrap"><section class="slide quote" data-screen-label="04 Quote">
+  <div class="stage">
+    <div class="mark">"</div>
+    <h1>真正的价值不是更大的模型,而是 Agent 能否走进现场。</h1>
+    <div class="attr">
+      <div class="line"></div>
+      <div class="name">某头部能源集团 · CIO</div>
+      <span class="role">— 内部访谈,2026.03</span>
+    </div>
+  </div>
+  <div class="slide-mark"><img src="../assets/logo-dragonai-full.png"/><span class="nm">烛龙智元 · DragonAI</span></div>
+  <div class="slide-num">04 / 06</div>
+</section></div>
+
+<!-- 05 COMPARISON -->
+<div class="slide-wrap"><section class="slide comp" data-screen-label="05 Comparison">
+  <div class="stage">
+    <div class="head">
+      <div class="bar"></div>
+      <h1>水平大模型 vs 垂直 Agent</h1>
+    </div>
+    <div class="pair">
+      <div class="col">
+        <span class="ov">Horizontal LLM · 水平模型</span>
+        <h2>通用,但不落地</h2>
+        <div class="li"><i data-lucide="circle-dashed"></i><span>面向所有人,不深入任何一个行业流程</span></div>
+        <div class="li"><i data-lucide="circle-dashed"></i><span>无法对接 MES / SCADA / 核心系统</span></div>
+        <div class="li"><i data-lucide="circle-dashed"></i><span>无私有化方案,数据离开企业</span></div>
+        <div class="li"><i data-lucide="circle-dashed"></i><span>价值停留在对话与文档生成</span></div>
+      </div>
+      <div class="col hi">
+        <div class="facet"></div>
+        <span class="ov">DragonAI · 垂直 Agent</span>
+        <h2>专精,且能动手</h2>
+        <div class="li"><i data-lucide="check"></i><span>每个行业一支 Agent,深度建模</span></div>
+        <div class="li"><i data-lucide="check"></i><span>原生对接已有工业 / 金融系统</span></div>
+        <div class="li"><i data-lucide="check"></i><span>可完全私有化,数据不出企业</span></div>
+        <div class="li"><i data-lucide="check"></i><span>直接执行业务动作,而非建议</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-mark"><img src="../assets/logo-dragonai-full.png"/><span class="nm">烛龙智元 · DragonAI</span></div>
+  <div class="slide-num">05 / 06</div>
+</section></div>
+
+<!-- 06 STAT -->
+<div class="slide-wrap"><section class="slide stat" data-screen-label="06 Numbers">
+  <div class="stage">
+    <div class="head">
+      <div class="bar"></div>
+      <span style="font-family:Inter; font-size:13px; font-weight:600; letter-spacing:.18em; color:#A8201A; text-transform:uppercase;">Numbers · 18 个月运行数据</span>
+      <h1>结果</h1>
+    </div>
+    <div class="nums">
+      <div class="num"><div class="v"><span class="accent">18</span><span class="unit">%</span></div><div class="lbl">制造排程切换损耗下降</div></div>
+      <div class="num"><div class="v"><span class="accent">7</span><span class="unit">×24</span></div><div class="lbl">电网巡检覆盖,无人值守</div></div>
+      <div class="num"><div class="v"><span class="accent">9</span><span class="unit">家</span></div><div class="lbl">头部企业客户已签约部署</div></div>
+    </div>
+  </div>
+  <div class="slide-mark"><img src="../assets/logo-dragonai-full.png"/><span class="nm">烛龙智元 · DragonAI</span></div>
+  <div class="slide-num">06 / 06</div>
+</section></div>
+
+</div>
+<script>lucide.createIcons();</script>
+</body></html>

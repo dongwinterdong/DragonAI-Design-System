@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Semantic palette</title><link rel="stylesheet" href="_base.css"><style>
+.row-sw { display:flex; align-items:center; gap:14px; padding: 10px 0; border-bottom: 1px solid var(--da-line); }
+.row-sw:last-child { border-bottom: 0; }
+.chip { width: 28px; height: 28px; border: 1px solid var(--da-line); }
+.chip.outline { background: transparent; border: 1px solid var(--da-ink-1); }
+.name { font-family: var(--da-font-mono); font-size: 12px; color: var(--da-ink-1); min-width: 160px; }
+.hex { font-family: var(--da-font-mono); font-size: 11px; color: var(--da-ink-3); min-width: 80px; }
+.use { font-family: var(--da-font-han); font-size: 12px; color: var(--da-ink-2); }
+.tag { font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:#A8201A; font-weight:600; display:block; margin-bottom: 8px; }
+.note { font-family: var(--da-font-han); font-size: 12px; color: var(--da-ink-3); line-height:1.5; max-width: 60ch; margin: 4px 0 14px; }
+</style></head><body><div class="card">
+<span class="tag">Semantic · 单色语义体系</span>
+<p class="note">不引入第二种 hue。所有"语义"都用品牌红 + ink 灰阶 + 形态(实/描边/虚线)区分。</p>
+<div>
+  <div class="row-sw"><div class="chip" style="background:#A8201A"></div><span class="name">--da-accent</span><span class="hex">#A8201A</span><span class="use">主操作 · 品牌锚点</span></div>
+  <div class="row-sw"><div class="chip" style="background:#E94E1B"></div><span class="name">--da-accent-hi</span><span class="hex">#E94E1B</span><span class="use">动态 / 火焰强调(克制)</span></div>
+  <div class="row-sw"><div class="chip" style="background:#A8201A"></div><span class="name">--da-danger</span><span class="hex">#A8201A</span><span class="use">错误 = 实心红</span></div>
+  <div class="row-sw"><div class="chip outline"></div><span class="name">--da-warning</span><span class="hex">ink-1 outline</span><span class="use">警告 = 描边 ink</span></div>
+  <div class="row-sw"><div class="chip" style="background:#2B2B2B"></div><span class="name">--da-success</span><span class="hex">#2B2B2B</span><span class="use">成功 = 沉稳 ink(不用绿)</span></div>
+  <div class="row-sw"><div class="chip" style="background:#EAE3D8"></div><span class="name">--da-info</span><span class="hex">#EAE3D8</span><span class="use">提示 = paper-3(不用蓝)</span></div>
+</div>
+</div></body></html>

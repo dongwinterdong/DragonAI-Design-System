@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Buttons</title><link rel="stylesheet" href="_base.css"><style>
+.row-b { display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:6px; }
+.btn { font-family: var(--da-font-han); font-weight:500; font-size:14px; padding: 10px 22px; border-radius:2px; border:1px solid transparent; cursor:pointer; transition: all 200ms cubic-bezier(0.2,0,0,1); display:inline-flex; align-items:center; gap:8px; line-height:1; }
+.btn.primary { background: #A8201A; color:#FAF7F2; box-shadow: 0 6px 18px -8px rgba(168,32,26,0.55); }
+.btn.primary:hover { background:#7A1714; }
+.btn.secondary { background: transparent; color:#2B2B2B; border-color:#2B2B2B; }
+.btn.secondary:hover { background:#2B2B2B; color:#FAF7F2; }
+.btn.tertiary { background: transparent; color:#A8201A; padding-left:0; padding-right:0; border-bottom:1px solid #A8201A; border-radius:0; }
+.btn.ghost { background: transparent; color:#2B2B2B; }
+.btn.ghost:hover { background:#F4DCDA; color:#7A1714; }
+.btn.sm { font-size:12px; padding: 6px 14px; }
+.tag { font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:#A8201A; font-weight:600; display:block; margin-bottom:10px; }
+.label { font-family: var(--da-font-mono); font-size:10px; color: var(--da-ink-3); margin: 14px 0 6px; }
+.arrow { font-family: serif; font-size:16px; line-height:1; }
+</style></head><body><div class="card">
+<span class="tag">Buttons</span>
+<div class="label">PRIMARY · 红底 · 全场景一次</div>
+<div class="row-b">
+  <button class="btn primary">申请试用</button>
+  <button class="btn primary">Request access <span class="arrow">→</span></button>
+  <button class="btn primary sm">了解更多</button>
+</div>
+<div class="label">SECONDARY · 黑边</div>
+<div class="row-b">
+  <button class="btn secondary">查看文档</button>
+  <button class="btn secondary sm">联系我们</button>
+</div>
+<div class="label">TERTIARY / GHOST</div>
+<div class="row-b">
+  <button class="btn tertiary">阅读完整白皮书 <span class="arrow">→</span></button>
+  <button class="btn ghost">取消</button>
+</div>
+</div></body></html>

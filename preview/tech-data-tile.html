@@ -1,0 +1,38 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Tech · Data Tile</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+.grid { display:grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.tile { background: var(--da-bg); padding: 18px 20px; position: relative; overflow: hidden; color: var(--da-ink-1); border: 1px solid var(--da-line); }
+.tile .lbl { font-family: var(--da-font-mono); font-size: 9px; letter-spacing:.2em; color: var(--da-ink-3); text-transform: uppercase; display:flex; justify-content: space-between; align-items: center; }
+.tile .lbl::before { content:""; width:6px; height:6px; background:#A8201A; transform:rotate(45deg); margin-right:6px; }
+.tile .v { font-family: var(--da-font-mono); font-weight: 500; font-size: 36px; color: #A8201A; margin-top: 10px; line-height:1; letter-spacing:-0.02em; }
+.tile .v .u { font-size: 16px; color: var(--da-ink-3); margin-left: 4px; }
+.tile .delta { font-family: var(--da-font-mono); font-size: 10px; color: #2F7D32; margin-top: 8px; }
+.tile .spark { margin-top: 14px; height: 36px; }
+.tile .corner { position:absolute; top:0; right:0; border-style:solid; border-width:0 12px 12px 0; border-color: transparent #A8201A transparent transparent; }
+.tag { font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:#A8201A; font-weight:600; font-family: var(--da-font-mono); display:inline-flex; align-items:center; gap:8px; }
+.tag::before { content:""; width:6px; height:6px; background:#A8201A; transform:rotate(45deg); }
+</style></head><body><div class="card">
+<span class="tag">Data tile · 数据卡片(浅色)</span>
+<div class="grid">
+  <div class="tile"><div class="corner"></div>
+    <div class="lbl">CALLS / 24H <span style="font-family:var(--da-font-mono); color:var(--da-ink-3)">L3·MES</span></div>
+    <div class="v">12,481</div>
+    <div class="delta">▲ +8.4% vs yesterday</div>
+    <svg class="spark" viewBox="0 0 200 36" preserveAspectRatio="none">
+      <polyline points="0,28 20,24 40,26 60,18 80,20 100,12 120,16 140,8 160,10 180,4 200,6" fill="none" stroke="#A8201A" stroke-width="1.5"/>
+      <polyline points="0,28 20,24 40,26 60,18 80,20 100,12 120,16 140,8 160,10 180,4 200,6 200,36 0,36" fill="url(#g)" opacity=".18"/>
+      <defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#A8201A"/><stop offset="1" stop-color="#A8201A" stop-opacity="0"/></linearGradient></defs>
+    </svg>
+  </div>
+  <div class="tile">
+    <div class="lbl">P95 LATENCY <span style="font-family:var(--da-font-mono); color:var(--da-ink-3)">SCHEDULE·v3</span></div>
+    <div class="v">340<span class="u">ms</span></div>
+    <div class="delta">▼ -12 ms · within SLA</div>
+    <svg class="spark" viewBox="0 0 200 36" preserveAspectRatio="none">
+      <line x1="0" y1="14" x2="200" y2="14" stroke="#D9D5CC" stroke-dasharray="2 4" stroke-width="1"/>
+      <polyline points="0,22 20,18 40,24 60,16 80,20 100,12 120,18 140,14 160,16 180,10 200,12" fill="none" stroke="#1F1F1F" stroke-width="1.5"/>
+    </svg>
+  </div>
+</div>
+</div></body></html>

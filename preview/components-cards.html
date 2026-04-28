@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Cards</title><link rel="stylesheet" href="_base.css"><style>
+.row-c { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top: 6px; }
+.cd { position:relative; background: var(--da-bg); border:1px solid var(--da-line); border-radius:2px; padding: 22px; }
+.cd .ov { font-family: var(--da-font-mono); font-size:10px; letter-spacing:.18em; text-transform:uppercase; color: var(--da-red-600); font-weight:600; display:inline-flex; align-items:center; gap:7px; }
+.cd .ov::before { content:""; width:5px; height:5px; background: var(--da-red-600); transform: rotate(45deg); }
+.cd h4 { font-family: var(--da-font-serif); font-weight:700; font-size: 22px; margin: 10px 0 6px; letter-spacing:-0.01em; color: var(--da-ink); }
+.cd p { font-family: var(--da-font-han); font-size: 13px; line-height:1.55; color: var(--da-ink-2); margin:0; }
+.cd.facet::after { content:""; position:absolute; top:0; right:0; border-style:solid; border-width:0 22px 22px 0; border-color: transparent var(--da-red-600) transparent transparent; }
+
+/* Featured card — light, single hue: paper-2 + red bracket frame */
+.cd.lead { background: var(--da-bg-2); border-color: var(--da-red-600); }
+.cd.lead::before, .cd.lead::after { content:""; position:absolute; width:14px; height:14px; border:1.5px solid var(--da-red-600); pointer-events:none; }
+.cd.lead::before { top:8px; left:8px; border-right:0; border-bottom:0; }
+.cd.lead::after  { bottom:8px; right:8px; border-left:0; border-top:0; }
+.cd.lead .ov { font-family: var(--da-font-mono); }
+
+.tag { font-size:10px; letter-spacing:.16em; text-transform:uppercase; color: var(--da-red-600); font-weight:600; }
+.note { font-family: var(--da-font-han); font-size: 11px; color: var(--da-ink-3); margin: 6px 0 12px; line-height:1.5; max-width: 60ch; }
+</style></head><body><div class="card">
+<span class="tag">Cards</span>
+<p class="note">所有卡片保持浅色:<b>paper</b> 默认,主推卡片用 <b>paper-2 + 红色括号</b> 框选。不再引入深底强调。</p>
+<div class="row-c">
+  <div class="cd"><span class="ov">制造</span><h4>智能排程 Agent</h4><p>对接 MES,自动生成最优生产排程,减少 18% 切换损耗。</p></div>
+  <div class="cd facet"><span class="ov">能源</span><h4>电网巡检</h4><p>多模态视觉 Agent,自动识别变电站异常,7×24 持续监测。</p></div>
+  <div class="cd"><span class="ov">金融</span><h4>智能风控</h4><p>结合行内核心系统,实时识别欺诈与异常交易模式。</p></div>
+  <div class="cd lead"><span class="ov">PLATFORM</span><h4>编排引擎</h4><p>跨系统、跨工具的 Agent 编排能力,支持私有化部署。</p></div>
+</div>
+</div></body></html>

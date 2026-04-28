@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Comparison</title><link rel="stylesheet" href="_slide.css?v=4">
+<style>
+.li svg{width:18px;height:18px;stroke-width:1.75;flex-shrink:0;margin-top:2px}
+/* Hard-coded light tokens — defeat any stale cache */
+.slide.comp { background:#FAF7F2 !important; }
+.comp .col { background:#FFFFFF !important; border:1px solid #E4DED3 !important; }
+.comp .col h2, .comp .col .li { color:#2B2B2B !important; }
+.comp .col .ov { color:#8A8580 !important; }
+.comp .col .li { border-bottom:1px solid #E4DED3 !important; }
+.comp .col .li:last-child { border-bottom:0 !important; }
+/* Hi column = paper-2 + warm grid + red bracket frame, NOT dark */
+.comp .col.hi {
+  background:
+    linear-gradient(to right, rgba(43,43,43,0.05) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(to bottom, rgba(43,43,43,0.05) 1px, transparent 1px) 0 0 / 32px 32px,
+    radial-gradient(700px 360px at 92% -10%, rgba(168,32,26,0.10), transparent 60%),
+    #F3EEE6 !important;
+  border:1.5px solid #A8201A !important;
+}
+.comp .col.hi .ov { color:#A8201A !important; font-weight:600; }
+.comp .col.hi h2 { color:#1A1A1A !important; }
+.comp .col.hi .li { color:#1A1A1A !important; border-bottom-color: rgba(168,32,26,0.18) !important; }
+.comp .col.hi .facet { border-color: transparent #A8201A transparent transparent !important; }
+.comp h1 { color:#1A1A1A !important; }
+</style>
+</head>
+<body><section class="slide comp">
+  <div class="stage">
+    <div class="head"><div class="bar"></div><h1>水平大模型 vs 垂直 Agent</h1></div>
+    <div class="pair">
+      <div class="col">
+        <span class="ov">Horizontal LLM · 水平模型</span>
+        <h2>通用,但不落地</h2>
+        <div class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10" stroke-dasharray="3 3"/></svg><span>面向所有人,不深入任何一个行业流程</span></div>
+        <div class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10" stroke-dasharray="3 3"/></svg><span>无法对接 MES / SCADA / 核心系统</span></div>
+        <div class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10" stroke-dasharray="3 3"/></svg><span>无私有化方案,数据离开企业</span></div>
+        <div class="li"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10" stroke-dasharray="3 3"/></svg><span>价值停留在对话与文档生成</span></div>
+      </div>
+      <div class="col hi">
+        <div class="facet"></div>
+        <span class="ov">DragonAI · 垂直 Agent</span>
+        <h2>专精,且能动手</h2>
+        <div class="li"><svg viewBox="0 0 24 24" fill="none" stroke="#A8201A"><polyline points="20 6 9 17 4 12"/></svg><span>每个行业一支 Agent,深度建模</span></div>
+        <div class="li"><svg viewBox="0 0 24 24" fill="none" stroke="#A8201A"><polyline points="20 6 9 17 4 12"/></svg><span>原生对接已有工业 / 金融系统</span></div>
+        <div class="li"><svg viewBox="0 0 24 24" fill="none" stroke="#A8201A"><polyline points="20 6 9 17 4 12"/></svg><span>可完全私有化,数据不出企业</span></div>
+        <div class="li"><svg viewBox="0 0 24 24" fill="none" stroke="#A8201A"><polyline points="20 6 9 17 4 12"/></svg><span>直接执行业务动作,而非建议</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-mark"><img src="../assets/logo-dragonai-full.png"/><span class="nm">烛龙智元 · DragonAI</span></div>
+  <div class="slide-num">05 / 06</div>
+</section></body></html>

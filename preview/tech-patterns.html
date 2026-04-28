@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Tech · Patterns</title>
+<link rel="stylesheet" href="_base.css">
+<style>
+.row { display:grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top:12px; }
+.bx { aspect-ratio: 1.2/1; position:relative; overflow:hidden; border:1px solid var(--da-line); background: var(--da-bg); }
+.lbl { position:absolute; bottom:10px; left:12px; font-family: var(--da-font-mono); font-size:10px; color: var(--da-ink-3); letter-spacing:.06em; }
+.tag { font-size:10px; letter-spacing:.18em; text-transform:uppercase; color:#A8201A; font-weight:600; font-family: var(--da-font-mono); display:inline-flex; align-items:center; gap:8px; }
+.tag::before { content:""; width:6px; height:6px; background:#A8201A; transform:rotate(45deg); }
+/* 1 fine grid */
+.p1 { background-image:
+  linear-gradient(to right,  rgba(28,28,28,0.05) 1px, transparent 1px),
+  linear-gradient(to bottom, rgba(28,28,28,0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+/* 2 grid + red glow */
+.p2 { background-image:
+  linear-gradient(to right,  rgba(28,28,28,0.05) 1px, transparent 1px),
+  linear-gradient(to bottom, rgba(28,28,28,0.05) 1px, transparent 1px),
+  radial-gradient(80% 70% at 75% 25%, rgba(168,32,26,0.18), transparent 60%);
+  background-size: 32px 32px, 32px 32px, auto;
+}
+/* 3 corner brackets */
+.p3 i { position:absolute; width:18px; height:18px; border: 1.5px solid #A8201A; }
+.p3 i.tl { top:14px; left:14px; border-right:0; border-bottom:0; }
+.p3 i.tr { top:14px; right:14px; border-left:0; border-bottom:0; }
+.p3 i.bl { bottom:14px; left:14px; border-right:0; border-top:0; }
+.p3 i.br { bottom:14px; right:14px; border-left:0; border-top:0; }
+.p3 .center { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-family: var(--da-font-mono); font-size: 11px; color: var(--da-ink-2); letter-spacing:.1em; }
+/* 4 telemetry rule */
+.p4 { padding: 24px; display:flex; flex-direction:column; gap:14px; justify-content:center; }
+.rule { height:1px; background: var(--da-line); position:relative; }
+.rule::before, .rule::after { content:""; position:absolute; top:-3px; width:1px; height:7px; background:#A8201A; }
+.rule::before { left:0; }
+.rule::after { left:50%; }
+.rule span::before, .rule span::after { content:""; position:absolute; top:-2px; width:1px; height:5px; background:#8A8580; }
+.rule span::before { left: 25%; }
+.rule span::after { left: 75%; }
+.rule .v { position:absolute; top:8px; font-family: var(--da-font-mono); font-size:9px; color: var(--da-ink-3); }
+.r1 { left:0; } .r2 { left:50%; transform:translateX(-50%); }
+/* 5 scan dot (light bg) */
+.p5 .dot { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:8px; height:8px; background:#A8201A; border-radius:50%; animation: pulse 2s ease-in-out infinite; }
+.p5 .ring { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width: 60px; height: 60px; border: 1px solid rgba(168,32,26,.35); border-radius:50%; }
+.p5 .ring.r2 { width:120px; height:120px; border-color: rgba(168,32,26,.18); }
+@keyframes pulse { 0%,100% { opacity:1; transform:translate(-50%,-50%) scale(1);} 50% {opacity:.6; transform:translate(-50%,-50%) scale(1.4);} }
+/* 6 low-poly cut */
+.p6 svg { position:absolute; inset:0; width:100%; height:100%; }
+</style></head><body><div class="card">
+<span class="tag">Tech patterns · 科技底纹(浅色)</span>
+<div class="row">
+  <div class="bx p1"><span class="lbl">grid · 24px</span></div>
+  <div class="bx p2"><span class="lbl">grid + red wash</span></div>
+  <div class="bx p3">
+    <i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>
+    <div class="center">SCOPE / 04</div>
+    <span class="lbl">corner brackets</span>
+  </div>
+  <div class="bx p4">
+    <div class="rule"><span></span><div class="v r1">00:00</div><div class="v r2">12:00</div></div>
+    <div class="rule"><span></span></div>
+    <span class="lbl" style="position:static; padding-left:0">telemetry rule</span>
+  </div>
+  <div class="bx p5">
+    <div class="ring r2"></div><div class="ring"></div><div class="dot"></div>
+    <span class="lbl">live signal</span>
+  </div>
+  <div class="bx p6">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+      <polygon points="0,0 60,0 30,40" fill="#A8201A" opacity="0.10"/>
+      <polygon points="60,0 100,0 100,55 30,40" fill="#A8201A" opacity="0.06"/>
+      <polygon points="100,55 100,100 50,100" fill="#E94E1B" opacity="0.08"/>
+      <polyline points="0,80 30,75 50,82 78,70 100,76" stroke="#A8201A" stroke-width="1" fill="none" opacity=".5"/>
+    </svg>
+    <span class="lbl">low-poly + data trace</span>
+  </div>
+</div>
+</div></body></html>

@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Brand · Logo Usage</title><link rel="stylesheet" href="_base.css"><style>
+.row-l { display:grid; grid-template-columns: 1fr 1fr 1fr; gap:10px; margin-top:8px; }
+.bx { aspect-ratio: 1/1; display:flex; align-items:center; justify-content:center; border:1px solid var(--da-line); padding: 14px; position: relative; }
+.bx img { width: 70%; height:auto; }
+/* All light surfaces — three paper tones, ranked from lightest to warmest */
+.bx.paper { background: var(--da-bg); }
+.bx.paper-2 { background: var(--da-bg-2); }
+.bx.tint { background: #F4DCDA; }
+.bx.grid { background:
+  linear-gradient(to right,  rgba(43,43,43,0.05) 1px, transparent 1px) 0 0 / 24px 24px,
+  linear-gradient(to bottom, rgba(43,43,43,0.05) 1px, transparent 1px) 0 0 / 24px 24px,
+  var(--da-bg);
+}
+.bx .br { position:absolute; inset:8px; pointer-events:none; }
+.bx .br i { position:absolute; width:12px; height:12px; border:1.5px solid var(--da-red-600); }
+.bx .br i.tl { top:0; left:0; border-right:0; border-bottom:0; }
+.bx .br i.br { bottom:0; right:0; border-left:0; border-top:0; }
+.cap { font-size:10px; color: var(--da-ink-3); text-align:center; margin-top: 6px; font-family: var(--da-font-mono); letter-spacing:.04em; }
+.tag { font-size:10px; letter-spacing:.16em; text-transform:uppercase; color: var(--da-red-600); font-weight:600; display:block; margin-bottom:10px; }
+.do { display:flex; gap: 14px; flex-wrap:wrap; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--da-line); font-family: var(--da-font-han); font-size: 11px; color: var(--da-ink-2); }
+.do span { display:inline-flex; align-items:center; gap:6px; }
+.tick { width:10px; height:10px; border:1.5px solid var(--da-ink-1); display:inline-block; }
+.tick.ok { background: var(--da-ink-1); }
+.tick.no { background: transparent; border-color: var(--da-red-600); position:relative; }
+.tick.no::after { content:""; position:absolute; inset:1px; background:
+  linear-gradient(45deg, transparent 45%, var(--da-red-600) 45%, var(--da-red-600) 55%, transparent 55%); }
+.note { font-family: var(--da-font-han); font-size: 11px; color: var(--da-ink-3); margin: 4px 0 8px; line-height:1.5; max-width: 60ch; }
+</style></head><body><div class="card">
+<span class="tag">Logo · 使用规范</span>
+<p class="note">三个浅色底:paper / paper-2 / 红 100 tint —— 不使用深色底块。</p>
+<div class="row-l">
+  <div><div class="bx paper"><img src="../assets/logo-dragonai-full.png"/></div><div class="cap">on paper · ★ default</div></div>
+  <div><div class="bx paper-2"><img src="../assets/logo-dragonai-full.png"/></div><div class="cap">on paper-2</div></div>
+  <div><div class="bx tint"><img src="../assets/logo-dragonai-full.png"/></div><div class="cap">on red/100 tint</div></div>
+  <div><div class="bx grid"><img src="../assets/logo-dragonai-full.png"/></div><div class="cap">on grid surface</div></div>
+  <div><div class="bx paper"><div class="br"><i class="tl"></i><i class="br"></i></div><img src="../assets/logo-dragonai-full.png"/></div><div class="cap">framed · for hero</div></div>
+  <div><div class="bx paper-2" style="opacity:.55; pointer-events:none; position:relative">
+    <img src="../assets/logo-dragonai-full.png" style="filter:grayscale(1)"/>
+  </div><div class="cap" style="color:var(--da-red-600)">never grayscale</div></div>
+</div>
+<div class="do">
+  <span><span class="tick ok"></span>min size 64px</span>
+  <span><span class="tick ok"></span>clear-space = "A" height</span>
+  <span><span class="tick no"></span>never recolor mark</span>
+  <span><span class="tick no"></span>never grayscale</span>
+  <span><span class="tick no"></span>never as UI icon</span>
+  <span><span class="tick no"></span>never on dark surface</span>
+</div>
+</div></body></html>

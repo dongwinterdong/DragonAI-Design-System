@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Badges & Tags</title><link rel="stylesheet" href="_base.css"><style>
+/* Restricted palette: dragon red + ink + paper. No green/yellow/blue.
+   Status differentiated by tone, weight, and outline — not hue. */
+.row-x { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin: 6px 0 22px; }
+.bd { font-family: var(--da-font-han); font-size: 11.5px; font-weight: 500; padding: 4px 11px; line-height:1.45; display:inline-flex; align-items:center; gap:7px; border-radius: 2px; }
+.bd .dot { width:6px; height:6px; border-radius:50%; background: currentColor; }
+.bd .sq { width:6px; height:6px; background: currentColor; }
+
+/* Status — single hue, layered through tone (all light surfaces) */
+.bd.live    { background: #F4DCDA; color: var(--da-red-700); }   /* active = light red tint */
+.bd.live .dot { background: var(--da-red-600); animation: livepulse 2.2s ease-in-out infinite; box-shadow: 0 0 0 0 rgba(168,32,26,.4); }
+@keyframes livepulse { 50% { box-shadow: 0 0 0 4px rgba(168,32,26,0); } }
+.bd.pending { background: var(--da-bg-2); color: var(--da-ink-1); border: 1px solid var(--da-ink-2); }       /* needs action = paper-2 + ink outline */
+.bd.pending .sq { background: var(--da-ink-1); }
+.bd.error   { background: #F9E4E2; color: var(--da-red-700); border: 1px solid var(--da-red-600); }       /* error = stronger red tint + red outline (light) */
+.bd.error .dot { background: var(--da-red-600); }
+.bd.deployed{ background: var(--da-bg-3); color: var(--da-ink-1); }                                       /* shipped = paper-3 */
+.bd.archived{ background: transparent; color: var(--da-ink-3); border: 1px solid var(--da-line); }       /* archived = ghost */
+
+/* Category — all paper, lead row gets a red corner mark instead of ink fill */
+.bd.cat        { background: var(--da-bg-2); color: var(--da-ink-1); border: 1px solid var(--da-line); }
+.bd.cat-lead   { background: var(--da-bg); color: var(--da-ink); border: 1px solid var(--da-red-600); position: relative; padding-left: 14px; }
+.bd.cat-lead::before { content: ""; position: absolute; left: 4px; top: 50%; width: 4px; height: 4px; background: var(--da-red-600); transform: translateY(-50%) rotate(45deg); }
+.bd.cat-lead .sq { display: none; }
+
+/* Mono labels — version, beta, etc */
+.bd.mono   { font-family: var(--da-font-mono); font-size: 11px; padding: 3px 9px; letter-spacing: .04em; background: var(--da-bg-2); border: 1px solid var(--da-line); color: var(--da-ink-1); }
+.bd.mono-solid { font-family: var(--da-font-mono); font-size: 11px; padding: 3px 9px; letter-spacing: .06em; background: transparent; border: 1.5px solid var(--da-ink-1); color: var(--da-ink-1); }
+
+.label { font-family: var(--da-font-mono); font-size:10px; color: var(--da-ink-3); letter-spacing:.08em; text-transform: uppercase; margin-bottom: 8px; }
+.tag { font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:#A8201A; font-weight:600; display:block; margin-bottom: 14px; }
+.note { font-family: var(--da-font-han); font-size: 11px; color: var(--da-ink-3); margin-top: -10px; margin-bottom: 14px; line-height:1.5; max-width: 60ch; }
+</style></head><body><div class="card">
+<span class="tag">Badges</span>
+
+<div class="label">Status · 状态</div>
+<div class="row-x">
+  <span class="bd live"><span class="dot"></span>运行中</span>
+  <span class="bd pending"><span class="sq"></span>待审核</span>
+  <span class="bd error"><span class="dot"></span>异常</span>
+  <span class="bd deployed">已部署</span>
+  <span class="bd archived">归档</span>
+</div>
+<p class="note">状态用 hue 区分会引入彩虹色,稀释品牌。改用 <b>同一种红</b>(品牌主色)+ ink 灰阶 + 轮廓/实心 来表达层级。</p>
+
+<div class="label">Category · 行业</div>
+<div class="row-x">
+  <span class="bd cat-lead"><span class="sq"></span>制造</span>
+  <span class="bd cat">能源</span>
+  <span class="bd cat">金融</span>
+  <span class="bd cat">医疗</span>
+</div>
+<p class="note">分类用单色 paper 块,主推行业用 ink 反白 + 红色方块定位。所有行业 hue 相同,避免"AI 配色板"感。</p>
+
+<div class="label">Meta · 版本 / 标签</div>
+<div class="row-x">
+  <span class="bd mono">v1.4</span>
+  <span class="bd mono">PRIVATE BETA</span>
+  <span class="bd mono-solid">VERIFIED</span>
+</div>
+</div></body></html>
